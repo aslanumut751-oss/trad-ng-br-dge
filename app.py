@@ -37,5 +37,6 @@ app = create_admin_app(
     config_dir=BASE / "config",
     state_dir=BASE / "state",
     log_dir=BASE / "logs",
+    public_demo_mode=True,
 )
 app.secret_key = os.environ["BRIDGE_SECRET"]

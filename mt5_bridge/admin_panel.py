@@ -128,10 +128,14 @@ def _check_auth(username: str, password: str) -> bool:
     return username == required_user and password == required_pass
 
 
-def _login_page_html(error: str = "") -> str:
+def _login_page_html(error: str = "", *, show_demo_button: bool = False) -> str:
     """Render a beautiful, branded HTML login page."""
     error_block = (
         f'<div class="login-error">{error}</div>' if error else ""
+    )
+    demo_button = (
+        '<a class="demo-btn" href="/admin/status">Demo Girişi (Salt okunur) →</a>'
+        if show_demo_button else ""
     )
     return f"""
 <!doctype html>
@@ -253,6 +257,20 @@ def _login_page_html(error: str = "") -> str:
       box-shadow: 0 6px 20px rgba(23,105,224,0.5);
     }}
     .login-btn:active {{ transform: scale(0.98); }}
+    .demo-btn {{
+      display: block;
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px solid rgba(34,197,94,0.5);
+      border-radius: 10px;
+      color: #86efac;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }}
+    .demo-btn:hover {{ background: rgba(34,197,94,0.1); border-color: #22c55e; }}
     .login-error {{
       background: rgba(185,28,28,0.15);
       border: 1px solid rgba(239,68,68,0.3);
@@ -305,6 +323,7 @@ def _login_page_html(error: str = "") -> str:
       </div>
       <button class="login-btn" type="submit">Giriş Yap →</button>
     </form>
+    {demo_button}
     <p class="footer-note">MT5 TradingView Bridge · Güvenli Erişim</p>
   </div>
 </body>
@@ -317,12 +336,14 @@ def create_admin_app(
     state_dir: Path | str = Path("state"),
     log_dir: Path | str = Path("logs"),
     log_file: str = "bridge.log",
+    public_demo_mode: bool = False,
 ) -> Flask:
     app = Flask(__name__)
     app.config["CONFIG_DIR"] = Path(config_dir)
     app.config["STATE_DIR"] = Path(state_dir)
     app.config["LOG_DIR"] = Path(log_dir)
     app.config["LOG_FILE"] = log_file
+    app.config["PUBLIC_DEMO_MODE"] = public_demo_mode
     # Secret key for signing session cookies — uses BRIDGE_SECRET from env or a safe fallback
     app.secret_key = os.environ.get("BRIDGE_SECRET", "mt5-bridge-fallback-secret-key")
 
@@ -333,6 +354,13 @@ def create_admin_app(
         Supports Basic Auth for testing/API client compatibility."""
         # If auth is not configured at all, bypass everything
         if not _auth_enabled():
+            return None
+        if app.config["PUBLIC_DEMO_MODE"] and request.path in {
+            "/admin/status",
+            "/admin/logs",
+            "/admin/api/status_html",
+            "/admin/api/logs_text",
+        }:
             return None
         # Always allow the login/logout routes themselves
         if request.endpoint in ("login_page", "logout", "favicon"):
@@ -390,7 +418,10 @@ def create_admin_app(
                 session.permanent = False
                 return redirect(url_for("status_page"))
             error = "Kullanıcı adı veya şifre hatalı. Lütfen tekrar deneyin."
-        return _login_page_html(error=error)
+        return _login_page_html(
+            error=error,
+            show_demo_button=app.config["PUBLIC_DEMO_MODE"],
+        )
 
     @app.get("/logout")
     def logout():
@@ -464,7 +495,12 @@ def create_admin_app(
 
             title="Robot Durumu",
 
-            content=_status_content(status, dry_run=dry_run, locks=locks),
+            content=_status_content(
+                status,
+                dry_run=dry_run,
+                locks=locks,
+                read_only=not session.get("logged_in", False),
+            ),
 
         )
 
@@ -504,7 +540,12 @@ def create_admin_app(
 
 
 
-        return _status_content(status, dry_run=dry_run, locks=locks)
+        return _status_content(
+            status,
+            dry_run=dry_run,
+            locks=locks,
+            read_only=not session.get("logged_in", False),
+        )
 
 
 
@@ -3334,7 +3375,13 @@ def _field_key(symbol: str) -> str:
 
 
 
-def _status_content(status: dict[str, Any], dry_run: bool, locks: dict[str, Any] = None) -> str:
+def _status_content(
+    status: dict[str, Any],
+    dry_run: bool,
+    locks: dict[str, Any] = None,
+    *,
+    read_only: bool = False,
+) -> str:
 
     started = status.get("server_started_at")
 
@@ -3492,7 +3539,7 @@ def _status_content(status: dict[str, Any], dry_run: bool, locks: dict[str, Any]
 
             <div class="status-indicator {{ mode_class }}">{{ mode_text }}</div>
 
-            <form action="{{ url_for('toggle_dry_run') }}" method="post" style="margin-top: 10px;">
+            {% if not read_only %}<form action="{{ url_for('toggle_dry_run') }}" method="post" style="margin-top: 10px;">
 
               {% if dry_run %}
 
@@ -3504,7 +3551,7 @@ def _status_content(status: dict[str, Any], dry_run: bool, locks: dict[str, Any]
 
               {% endif %}
 
-            </form>
+            </form>{% endif %}
 
           </section>
 
@@ -3538,13 +3585,13 @@ def _status_content(status: dict[str, Any], dry_run: bool, locks: dict[str, Any]
 
                     </div>
 
-                    <form action="{{ url_for('clear_daily_lock') }}" method="post" style="margin: 0;">
+                    {% if not read_only %}<form action="{{ url_for('clear_daily_lock') }}" method="post" style="margin: 0;">
 
                       <input type="hidden" name="key" value="{{ lock_key }}">
 
                       <button type="submit" style="background: none; border: 1px solid var(--danger); color: var(--danger); padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; transition: all 0.2s;">Kilidi Kaldir</button>
 
-                    </form>
+                    </form>{% endif %}
 
                   </div>
 
@@ -3552,11 +3599,11 @@ def _status_content(status: dict[str, Any], dry_run: bool, locks: dict[str, Any]
 
               </div>
 
-              <form action="{{ url_for('clear_daily_locks') }}" method="post" style="margin-top: 15px; border-top: 1px solid var(--border); padding-top: 10px;">
+              {% if not read_only %}<form action="{{ url_for('clear_daily_locks') }}" method="post" style="margin-top: 15px; border-top: 1px solid var(--border); padding-top: 10px;">
 
                 <button class="primary" type="submit" style="background: var(--danger); border: none; font-size: 12px; padding: 6px 12px; width: 100%;">Tüm Kilitleri Temizle</button>
 
-              </form>
+              </form>{% endif %}
 
             {% else %}
 
@@ -3584,11 +3631,11 @@ def _status_content(status: dict[str, Any], dry_run: bool, locks: dict[str, Any]
 
               <h2 style="margin: 0;">Bugunun Ozeti</h2>
 
-              <form action="{{ url_for('reset_today_stats') }}" method="post" onsubmit="return confirm('Bugunun ozetini (sinyaller, islemler ve gerceklesen K/Z) sifirlamak istediğinizden emin misiniz?');" style="margin: 0;">
+              {% if not read_only %}<form action="{{ url_for('reset_today_stats') }}" method="post" onsubmit="return confirm('Bugunun ozetini (sinyaller, islemler ve gerceklesen K/Z) sifirlamak istediğinizden emin misiniz?');" style="margin: 0;">
 
                 <button type="submit" style="background: none; border: 1px solid var(--danger); color: var(--danger); padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold;">Sifirla</button>
 
-              </form>
+              </form>{% endif %}
 
             </div>
 
@@ -3721,6 +3768,7 @@ def _status_content(status: dict[str, Any], dry_run: bool, locks: dict[str, Any]
         blocked=blocked,
 
         dry_runs=dry_runs,
+        read_only=read_only,
 
         pnl_text=pnl_text,
 
