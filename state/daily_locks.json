@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "lock_date": "2026-12-05",
+  "locks": {
+    "XAUUSD_30m": {
+      "reason": "Demo: hedefe ulaşıldı, sembol gün sonuna kadar kilitlendi",
+      "locked_at": "2026-12-05T18:45:12+03:00",
+      "ticket": 104827
+    }
+  }
+}

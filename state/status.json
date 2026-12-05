@@ -1,0 +1,84 @@
+{
+  "server_started_at": "2026-12-05T08:30:00+03:00",
+  "dry_run": true,
+  "last_signal_at": "2026-12-05T20:42:18+03:00",
+  "last_signal_symbol": "XAUUSD",
+  "last_signal_mt5_symbol": "XAUUSD",
+  "last_signal_timeframe": "30m",
+  "last_signal_side": "LONG",
+  "last_signal_status": "dry_run",
+  "signals_today": 14,
+  "orders_today": 0,
+  "blocked_today": 2,
+  "dry_runs_today": 12,
+  "daily_pnl": null,
+  "realized_pnl": null,
+  "floating_pnl": null,
+  "realized_pnl_offset": 0.0,
+  "counter_date": "2026-12-05",
+  "recent_signals": [
+    {
+      "at": "2026-12-05T20:42:18+03:00",
+      "symbol": "XAUUSD",
+      "mt5_symbol": "XAUUSD",
+      "timeframe": "30m",
+      "side": "LONG",
+      "status": "dry_run",
+      "is_dry_run": true
+    },
+    {
+      "at": "2026-12-05T20:31:06+03:00",
+      "symbol": "EURUSD",
+      "mt5_symbol": "EURUSD",
+      "timeframe": "1h",
+      "side": "SHORT",
+      "status": "blocked_daily_lock",
+      "is_dry_run": true
+    },
+    {
+      "at": "2026-12-05T20:18:41+03:00",
+      "symbol": "GBPUSD",
+      "mt5_symbol": "GBPUSD",
+      "timeframe": "30m",
+      "side": "LONG",
+      "status": "dry_run",
+      "is_dry_run": true
+    },
+    {
+      "at": "2026-12-05T19:56:03+03:00",
+      "symbol": "XAUUSD",
+      "mt5_symbol": "XAUUSD",
+      "timeframe": "1h",
+      "side": "SHORT",
+      "status": "dry_run",
+      "is_dry_run": true
+    },
+    {
+      "at": "2026-12-05T19:38:27+03:00",
+      "symbol": "USDJPY",
+      "mt5_symbol": "USDJPY",
+      "timeframe": "30m",
+      "side": "LONG",
+      "status": "blocked_high_spread",
+      "is_dry_run": true
+    },
+    {
+      "at": "2026-12-05T19:11:52+03:00",
+      "symbol": "EURUSD",
+      "mt5_symbol": "EURUSD",
+      "timeframe": "2h",
+      "side": "SHORT",
+      "status": "dry_run",
+      "is_dry_run": true
+    },
+    {
+      "at": "2026-12-05T18:44:09+03:00",
+      "symbol": "XAUUSD",
+      "mt5_symbol": "XAUUSD",
+      "timeframe": "30m",
+      "side": "LONG",
+      "status": "dry_run",
+      "is_dry_run": true
+    }
+  ]
+}

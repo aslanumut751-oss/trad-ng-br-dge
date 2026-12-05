@@ -1,0 +1,20 @@
+2026-12-05 08:30:00 [INFO] [DEMO] Admin panel ornek robot durumu ile baslatildi (DRY-RUN)
+2026-12-05 08:30:01 [INFO] [DEMO] MT5 baglantisi: simule ediliyor; gercek terminal baglantisi yok
+2026-12-05 09:02:14 [INFO] [DEMO] TradingView webhook alindi: XAUUSD LONG 30m
+2026-12-05 09:02:14 [INFO] [DEMO] Sinyal dogrulamasi basarili; sembol eslesmesi XAUUSD -> XAUUSD
+2026-12-05 09:02:15 [INFO] [DEMO] DRY-RUN: emir gonderilmedi (XAUUSD LONG)
+2026-12-05 10:17:42 [INFO] [DEMO] TradingView webhook alindi: EURUSD SHORT 1h
+2026-12-05 10:17:42 [INFO] [DEMO] DRY-RUN: risk ve strateji kontrolleri tamamlandi
+2026-12-05 11:26:09 [WARNING] [DEMO] USDJPY LONG 30m engellendi: ornek yuksek spread kontrolu
+2026-12-05 12:04:33 [INFO] [DEMO] GBPUSD LONG 30m sinyali alindi; DRY-RUN kaydi olusturuldu
+2026-12-05 13:15:28 [INFO] [DEMO] XAUUSD 30m: ikinci sinyal kurali kontrol edildi
+2026-12-05 13:15:29 [WARNING] [DEMO] XAUUSD 30m gunluk kilit aktif; yeni islem acilmadi
+2026-12-05 14:08:51 [INFO] [DEMO] EURUSD 2h SHORT sinyali alindi; DRY-RUN kaydi olusturuldu
+2026-12-05 15:42:17 [INFO] [DEMO] Risk ayarlari yuklendi: gunluk zarar limiti tanimsiz (demo)
+2026-12-05 16:10:02 [INFO] [DEMO] Sembol listesi dogrulandi: 12 aktif sembol
+2026-12-05 17:03:45 [INFO] [DEMO] TradingView webhook alindi: XAUUSD LONG 1h
+2026-12-05 17:03:45 [INFO] [DEMO] DRY-RUN: emir gonderilmedi; islem kaydi ornek amaclidir
+2026-12-05 18:45:12 [INFO] [DEMO] XAUUSD 30m gunluk kilidi ornek kayda eklendi
+2026-12-05 19:38:27 [WARNING] [DEMO] USDJPY 30m sinyali engellendi: spread esigi (ornek olay)
+2026-12-05 20:31:06 [WARNING] [DEMO] EURUSD 1h sinyali engellendi: gunluk sembol kilidi (ornek olay)
+2026-12-05 20:42:18 [INFO] [DEMO] Son ornek sinyal: XAUUSD LONG 30m; sonuc DRY-RUN

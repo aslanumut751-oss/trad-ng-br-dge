@@ -3470,6 +3470,10 @@ def _status_content(status: dict[str, Any], dry_run: bool, locks: dict[str, Any]
 
         <div id="status-content-container">
 
+        <div class="intro" style="margin-bottom: 16px; border-color: #7c5c16; color: #fbbf24;">
+          <strong>DEMO VERİSİ</strong> · Ekrandaki durum ve sinyal kayıtları sunum amaçlı örnek verilerdir; canlı işlem kaydı değildir.
+        </div>
+
         <div class="status-grid">
 
           <section class="status-card">
@@ -3767,6 +3771,10 @@ def _logs_content(log_content: str, limit: int, file_path_str: str) -> str:
     return render_template_string(
 
         """
+
+        <div class="intro" style="margin-bottom: 16px; border-color: #7c5c16; color: #fbbf24;">
+          <strong>DEMO VERİSİ</strong> · Bu log kayıtları sunum amaçlı örnektir; canlı bağlantıdan üretilmemiştir.
+        </div>
 
         <div class="intro">
 
