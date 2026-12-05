@@ -64,6 +64,8 @@ STATUS_LABELS: dict[str, str] = {
 
     "blocked_daily_lock": "Engellendi (gunluk kilit)",
 
+    "blocked_high_spread": "Engellendi (yuksek spread)",
+
     "blocked_existing_position_not_profitable": "Engellendi (karli degil)",
 
     "blocked_existing_position_cross_mode": "Engellendi (Kesisim + kapanis yuzdesi acik pozisyon)",
