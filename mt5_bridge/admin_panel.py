@@ -352,6 +352,18 @@ def create_admin_app(
         """Redirect unauthenticated requests to the custom HTML login page.
         When ADMIN_USER is not configured, every request is allowed immediately.
         Supports Basic Auth for testing/API client compatibility."""
+        # The isolated hosted demo is fully browsable without an account, but
+        # accepts no writes. This prevents interview viewers from landing on a
+        # login page while keeping demo configuration and state immutable.
+        if app.config["PUBLIC_DEMO_MODE"]:
+            if request.method in {"GET", "HEAD", "OPTIONS"}:
+                return None
+            return Response(
+                "Demo salt okunur modda. Değişiklik yapılamaz.",
+                403,
+                {"Content-Type": "text/plain; charset=utf-8"},
+            )
+
         # If auth is not configured at all, bypass everything
         if not _auth_enabled():
             return None
@@ -403,6 +415,9 @@ def create_admin_app(
     @app.route("/login", methods=["GET", "POST"])
     def login_page():
         """Custom HTML login page — replaces the browser Basic Auth popup."""
+        # The hosted demo starts in the dashboard and never displays login.
+        if app.config["PUBLIC_DEMO_MODE"]:
+            return redirect(url_for("status_page"))
         # If auth is disabled, go straight to status
         if not _auth_enabled():
             return redirect(url_for("status_page"))
@@ -427,6 +442,8 @@ def create_admin_app(
     def logout():
         """Clear session and redirect to login page."""
         session.clear()
+        if app.config["PUBLIC_DEMO_MODE"]:
+            return redirect(url_for("status_page"))
         return redirect(url_for("login_page"))
 
 
