@@ -1,0 +1,190 @@
+{
+  "GOLD": {
+    "mt5_symbol": "GOLD#",
+    "demo_mt5_symbol": "GOLD",
+    "enabled": true
+  },
+  "SILVER": {
+    "mt5_symbol": "SILVER#",
+    "demo_mt5_symbol": "SILVER",
+    "enabled": true
+  },
+  "US30": {
+    "mt5_symbol": "US30Cash#",
+    "demo_mt5_symbol": "US30Cash",
+    "enabled": true
+  },
+  "US100": {
+    "mt5_symbol": "US100Cash#",
+    "demo_mt5_symbol": "US100Cash",
+    "enabled": true
+  },
+  "NAS100": {
+    "mt5_symbol": "US100Cash#",
+    "demo_mt5_symbol": "US100Cash",
+    "enabled": true,
+    "note": "TradingView listesinde NAS100 olarak gelebilir; MT5 tarafinda US100Cash/US100Cash# kullanilir."
+  },
+  "US500": {
+    "mt5_symbol": "US500Cash#",
+    "demo_mt5_symbol": "US500Cash",
+    "enabled": true
+  },
+  "SPX500": {
+    "mt5_symbol": "US500Cash#",
+    "demo_mt5_symbol": "US500Cash",
+    "enabled": true,
+    "note": "Ornek TradingView sinyallerinde SPX500 olarak geliyor; MT5 tarafinda US500Cash/US500Cash# kullanilir."
+  },
+  "JP225": {
+    "mt5_symbol": "JP225Cash#",
+    "demo_mt5_symbol": "JP225Cash",
+    "enabled": true
+  },
+  "GER40": {
+    "mt5_symbol": "GER40Cash#",
+    "demo_mt5_symbol": "GER40Cash",
+    "enabled": true
+  },
+  "FRA40": {
+    "mt5_symbol": "FRA40Cash#",
+    "demo_mt5_symbol": "FRA40Cash",
+    "enabled": true
+  },
+  "HK50": {
+    "mt5_symbol": "HK50Cash#",
+    "demo_mt5_symbol": "HK50Cash",
+    "enabled": false,
+    "note": "Musteri HK50 iptal dedi; yerine UK100 kullanilacak."
+  },
+  "UK100": {
+    "mt5_symbol": "UK100Cash#",
+    "demo_mt5_symbol": "UK100Cash",
+    "enabled": true,
+    "note": "HK50 yerine kullanilacak. Demo MT5 sembolu UK100Cash, canli MT5 sembolu UK100Cash#."
+  },
+  "EURUSD": {
+    "mt5_symbol": "EURUSD#",
+    "demo_mt5_symbol": "EURUSD",
+    "enabled": true
+  },
+  "NZDUSD": {
+    "mt5_symbol": "NZDUSD#",
+    "demo_mt5_symbol": "NZDUSD",
+    "enabled": true
+  },
+  "AUDJPY": {
+    "mt5_symbol": "AUDJPY#",
+    "demo_mt5_symbol": "AUDJPY",
+    "enabled": true
+  },
+  "AUDUSD": {
+    "mt5_symbol": "AUDUSD#",
+    "demo_mt5_symbol": "AUDUSD",
+    "enabled": true
+  },
+  "EURAUD": {
+    "mt5_symbol": "EURAUD#",
+    "demo_mt5_symbol": "EURAUD",
+    "enabled": true
+  },
+  "EURGBP": {
+    "mt5_symbol": "EURGBP#",
+    "demo_mt5_symbol": "EURGBP",
+    "enabled": true
+  },
+  "EURJPY": {
+    "mt5_symbol": "EURJPY#",
+    "demo_mt5_symbol": "EURJPY",
+    "enabled": true
+  },
+  "EURNZD": {
+    "mt5_symbol": "EURNZD#",
+    "demo_mt5_symbol": "EURNZD",
+    "enabled": true
+  },
+  "GBPAUD": {
+    "mt5_symbol": "GBPAUD#",
+    "demo_mt5_symbol": "GBPAUD",
+    "enabled": true
+  },
+  "GBPJPY": {
+    "mt5_symbol": "GBPJPY#",
+    "demo_mt5_symbol": "GBPJPY",
+    "enabled": true
+  },
+  "GBPNZD": {
+    "mt5_symbol": "GBPNZD#",
+    "demo_mt5_symbol": "GBPNZD",
+    "enabled": true
+  },
+  "GBPUSD": {
+    "mt5_symbol": "GBPUSD#",
+    "demo_mt5_symbol": "GBPUSD",
+    "enabled": true
+  },
+  "NZDJPY": {
+    "mt5_symbol": "NZDJPY#",
+    "demo_mt5_symbol": "NZDJPY",
+    "enabled": true
+  },
+  "USDJPY": {
+    "mt5_symbol": "USDJPY#",
+    "demo_mt5_symbol": "USDJPY",
+    "enabled": true
+  },
+  "USDCAD": {
+    "mt5_symbol": "",
+    "demo_mt5_symbol": "USDCAD",
+    "enabled": false,
+    "note": "Demo MT5 ekraninda gorundu ancak final islem listesinde degil; kapali tutulur."
+  },
+  "USDCHF": {
+    "mt5_symbol": "",
+    "demo_mt5_symbol": "USDCHF",
+    "enabled": false,
+    "note": "Demo MT5 ekraninda gorundu ancak final islem listesinde degil; kapali tutulur."
+  },
+  "USDCNH": {
+    "mt5_symbol": "",
+    "demo_mt5_symbol": "USDCNH",
+    "enabled": false,
+    "note": "Demo MT5 ekraninda gorundu ancak final islem listesinde degil; kapali tutulur."
+  },
+  "USDSEK": {
+    "mt5_symbol": "",
+    "demo_mt5_symbol": "USDSEK",
+    "enabled": false,
+    "note": "Demo MT5 ekraninda gorundu ancak final islem listesinde degil; kapali tutulur."
+  },
+  "USOIL": {
+    "mt5_symbol": "",
+    "enabled": false,
+    "note": "Musteri kullanilmayacak dedi."
+  },
+  "UKOIL": {
+    "mt5_symbol": "",
+    "enabled": false,
+    "note": "Musteri kullanilmayacak dedi."
+  },
+  "BTCUSDT": {
+    "mt5_symbol": "",
+    "enabled": false,
+    "note": "Musteri kullanilmayacak dedi."
+  },
+  "DXY": {
+    "mt5_symbol": "",
+    "enabled": false,
+    "note": "Musteri kullanilmayacak dedi."
+  },
+  "USDT.D": {
+    "mt5_symbol": "",
+    "enabled": false,
+    "note": "TradingView listesinde gorunuyor ancak final islem listesinde degil; kapali tutulur."
+  },
+  "XAUUSDT.P": {
+    "mt5_symbol": "",
+    "enabled": false,
+    "note": "TradingView listesinde gorunuyor ancak final islem listesinde degil; kapali tutulur."
+  }
+}

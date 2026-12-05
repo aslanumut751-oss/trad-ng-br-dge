@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mt5-bridge-admin-demo
+    runtime: python
+    plan: free
+    rootDir: render-demo
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: ADMIN_USER
+        value: demo
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: BRIDGE_SECRET
+        generateValue: true

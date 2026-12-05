@@ -1,0 +1,31 @@
+{
+  "default": {
+    "enabled_timeframes": ["30m", "1h", "2h", "3h", "4h", "6h", "1d"],
+    "allow_long": true,
+    "allow_short": true,
+    "one_position_per_symbol_timeframe": true,
+    "second_signal_behavior": "close_if_profitable_then_lock_until_next_day",
+    "reverse_signal_behavior": "same_as_second_signal_behavior",
+    "entry_trigger_mode": "touch",
+    "_entry_trigger_mode_options": ["touch", "close", "cross_close_percent"],
+    "exit_trigger_mode": "touch",
+    "touch_tolerance": 1.736,
+    "telegram_notify_blocked": true,
+    "reference_lines": ["cci_based_ma", "hma", "upper_bollinger_band", "lower_bollinger_band"],
+
+    "_comment_safety": "Güvenlik limitleri — null = devre dışı",
+    "trading_hours": null,
+    "max_open_positions": null,
+    "max_daily_loss_amount": null
+  },
+  "notes": {
+    "starred_line": "Musterinin yildizla gosterdigi ve fiyatla ayni hareket ettigini soyledigi ana cizgi CCI/green line.",
+    "reference_lines": "Musteri okla gosterdigi alt panel cizgilerinden herhangi birine temas halinde poz acilmasini istiyor. Stil sekmesindeki net plot adlari: CCI-based MA, Upper Bollinger Band, Lower Bollinger Band, HMA.",
+    "excluded_overlay_lines": "Mumlarin oldugu ust paneldeki hareketli ortalama/EMA/HMA cizgileri robot kararina dahil edilmeyecek. Bunlar ayni birlestirilmis indikator icinde overlay plot olarak gorunse bile strateji kaynagi alt paneldir.",
+    "long_rule": "Yildizli/yesil ana cizgi referans cizgiye ustten temas ederse Long.",
+    "short_rule": "Yildizli/yesil ana cizgi referans cizgiye alttan temas ederse Short.",
+    "second_signal_behavior": "Ayni sembol + ayni periyotta acik pozisyon veya gunluk kilit varsa yeni poz acilmaz. Ayni sembolde farkli periyot sinyali ayri degerlendirilir ve acilabilir. Mevcut ayni periyot pozisyon kardaysa kapatilir; karda degilse korunur, yeni poz acilmaz.",
+    "touch_tolerance": "Cizgi tam degmeden cok yaklasirsa da temas sayilmasi icin kullanilir. Demo baslangic degeri ekrandaki ornek yakinliga gore 1.736. Bu tek global ayar tum semboller ve tum periyotlar icin gecerlidir; testte fazla sinyal uretirse dusurulur, sinyal kacirirsa artirilir.",
+    "close_mode": "Musteri kapanis bazli modu da istiyor; hangi modun daha iyi calistigini test etmek icin touch/close ayari degistirilebilir olmali."
+  }
+}

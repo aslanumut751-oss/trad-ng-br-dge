@@ -1,0 +1,122 @@
+{
+  "default": {
+    "volume_mode": "risk_by_price_percent",
+    "balance_percent_for_margin": 5,
+    "fixed_lot": 0.01,
+    "stop_percent": 5,
+    "take_profit_percent": 10,
+    "stop_distance_points": 100,
+    "take_profit_r_multiple": 2,
+    "stop_price_percent": 1,
+    "take_profit_price_percent": 0.3,
+    "_comment_spread": "max_spread_points: null = devre dışı. Puan cinsinden maksimum spread. Örnek: GOLD için 30, US30 için 150",
+    "max_spread_points": null
+  },
+  "timeframes": {
+    "2h": {
+      "balance_percent_for_margin": 10,
+      "stop_percent": 10,
+      "take_profit_percent": 20,
+      "stop_distance_points": 200,
+      "take_profit_r_multiple": 2,
+      "stop_price_percent": 1,
+      "take_profit_price_percent": 0.6
+    },
+    "3h": {
+      "balance_percent_for_margin": 10,
+      "stop_percent": 10,
+      "take_profit_percent": 20,
+      "stop_distance_points": 200,
+      "take_profit_r_multiple": 2,
+      "stop_price_percent": 1,
+      "take_profit_price_percent": 0.6
+    },
+    "4h": {
+      "balance_percent_for_margin": 10,
+      "stop_percent": 10,
+      "take_profit_percent": 20,
+      "stop_distance_points": 200,
+      "take_profit_r_multiple": 2,
+      "stop_price_percent": 1,
+      "take_profit_price_percent": 0.6
+    },
+    "6h": {
+      "balance_percent_for_margin": 10,
+      "stop_percent": 10,
+      "take_profit_percent": 20,
+      "stop_distance_points": 200,
+      "take_profit_r_multiple": 2,
+      "stop_price_percent": 1,
+      "take_profit_price_percent": 0.6
+    },
+    "1d": {
+      "balance_percent_for_margin": 10,
+      "stop_percent": 10,
+      "take_profit_percent": 20,
+      "stop_distance_points": 200,
+      "take_profit_r_multiple": 2,
+      "stop_price_percent": 1,
+      "take_profit_price_percent": 0.6
+    }
+  },
+  "GOLD": {
+    "_default": {
+    },
+    "4h": {
+    }
+  },
+  "SILVER": {
+    "30m": {
+      "stop_percent": 5,
+      "stop_price_percent": 1.5,
+      "take_profit_price_percent": 0.5,
+      "max_spread_points": 120
+    },
+    "1h": {
+      "stop_percent": 5,
+      "stop_price_percent": 1.5,
+      "take_profit_price_percent": 0.5,
+      "max_spread_points": 120
+    },
+    "2h": {
+      "stop_percent": 10,
+      "stop_price_percent": 2,
+      "take_profit_price_percent": 0.8,
+      "max_spread_points": 160
+    },
+    "3h": {
+      "stop_percent": 10,
+      "stop_price_percent": 2,
+      "take_profit_price_percent": 0.8,
+      "max_spread_points": 160
+    },
+    "4h": {
+      "stop_percent": 10,
+      "stop_price_percent": 2,
+      "take_profit_price_percent": 0.8,
+      "max_spread_points": 160
+    },
+    "6h": {
+      "stop_percent": 10,
+      "stop_price_percent": 2,
+      "take_profit_price_percent": 0.8,
+      "max_spread_points": 160
+    },
+    "1d": {
+      "stop_percent": 10,
+      "stop_price_percent": 2,
+      "take_profit_price_percent": 0.8,
+      "max_spread_points": 160
+    }
+  },
+  "notes": {
+    "volume_mode": "Musteri hacmin hesap bakiyesine gore ayarlanmasini istiyor. Ornek: 100 bakiye, 1000 kaldirac, GOLD 4200 fiyat, 0.01 lot yaklasik 4.2 USD margin ve bakiyenin yaklasik %5'i.",
+    "active_volume_mode": "risk_by_price_percent aktiftir: once fiyat yuzdesine gore SL/TP belirlenir, sonra SL'de kayip stop_percent kadar olacak lot hesaplanir. Admin panelde sadece bu model kullanilir.",
+    "price_percent_mode": "30m/1h icin stop_price_percent=1, stop_percent=5, take_profit_price_percent=0.3. 2h/3h/4h/6h/1d icin stop_price_percent=1, stop_percent=10, take_profit_price_percent=0.6.",
+    "editable_settings": "Musteri en azindan hacim, stop ve TP degerlerini kendisi degistirebilmek istiyor.",
+    "merge_priority": "default < timeframes[tf] < SYMBOL._default < SYMBOL[tf]. Ornek: default stop=%5, timeframes.4h stop=%10, GOLD._default stop=%15 ise GOLD 4h icin stop=%15 olur. GOLD.4h.stop=%20 girilirse o deger kazanir.",
+    "timeframe_overrides": "2h/3h/4h/6h/1d icin tum semboller %10 Stop ve %20 TP. Sembol bazli fark istenirse SYMBOL[tf] altina eklenebilir.",
+    "symbol_overrides": "Admin panelde Sembol Bazli Ozel Ayarlar bolumunden SILVER gibi spread/oynakligi farkli semboller icin 30m/1h ve 2h+ gruplarina ayri stop_percent, stop_price_percent, take_profit_price_percent ve max_spread_points girilebilir.",
+    "live_execution_warning": "Task 6 otomatik testlerine gore bakiye yuzdesinden hesaplanan zarar/kar tutarlari broker-side SL/TP fiyatina cevrilir; yine de demo hesapta tick value, contract size, margin, volume step ve terminalde gorunen SL/TP dogrulanmadan canliya gecilmemelidir."
+  }
+}
